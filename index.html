@@ -83,7 +83,9 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;color:var(--branco);font-we
 .servico .ico{width:48px;height:48px;border-radius:14px;background:rgba(46,150,255,.14);display:grid;place-items:center;margin-bottom:18px}
 .servico .ico svg{width:24px;height:24px;stroke:var(--azul)}
 .servico h3{color:var(--branco);font-size:19px;margin-bottom:8px}
-.servico p{color:var(--prata);font-size:15px}
+.servico{display:flex;flex-direction:column}
+.servico p{color:var(--prata);font-size:15px;flex:1}
+.servico .mais{margin-top:16px;color:var(--azul);font-weight:700;font-size:14px}
 /* obra */
 .obra{background:linear-gradient(180deg,var(--navy-2),var(--navy))}
 .obra .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -127,6 +129,36 @@ footer img{height:36px;width:auto}
   nav .btn span{display:none}
   .hero p{font-size:17px}
 }
+
+/* simulador de INSS de obra */
+.calc{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.calc-form{background:var(--panel);border:1px solid var(--borda);border-radius:24px;padding:28px;display:grid;gap:18px}
+.calc-form label{display:grid;gap:8px;font-weight:600;color:var(--branco);font-size:15px}
+.calc-form .opc{font-weight:500;color:var(--prata);font-size:13px}
+.calc-form input,.calc-form select{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid var(--borda);background:var(--navy-2);color:var(--branco);font:inherit;font-size:16px}
+.calc-form input:focus,.calc-form select:focus{outline:none;border-color:var(--azul)}
+.calc-res{background:linear-gradient(180deg,#22304d,var(--panel));border:1px solid var(--borda);border-radius:24px;padding:28px;display:grid;gap:14px}
+.res-linha{display:flex;justify-content:space-between;gap:16px;align-items:baseline;color:var(--prata)}
+.res-linha strong{color:var(--branco);font-size:22px;white-space:nowrap}
+.res-linha.destaque strong{color:var(--verde)}
+.res-barras{display:grid;gap:8px}
+.barra{height:12px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.barra i{display:block;height:100%;border-radius:999px;transition:width .4s}
+.b-normal i{background:#7d8aa6}.b-reducao i{background:var(--verde)}
+.res-dif{border-top:1px solid var(--borda);padding-top:16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.res-dif span{color:var(--prata);width:100%}
+.res-dif strong{font-size:34px;color:var(--branco);font-weight:800}
+.res-dif em{font-style:normal;color:var(--verde);font-weight:700}
+.res-info{color:var(--prata);font-size:14px}
+.res-nota{color:#93a0b8;font-size:12.5px;line-height:1.5}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.res-dif strong{font-size:28px}}
+
+.mei-box{background:rgba(46,190,120,.10);border:1px solid rgba(46,190,120,.4);border-radius:14px;padding:14px 16px;color:var(--texto);font-size:14.5px}
+.mei-box strong{color:var(--verde)}
+.docs span{color:var(--prata);font-size:14px}
+.docs ul{list-style:none;display:grid;gap:8px;margin-top:10px}
+.docs li{display:flex;gap:10px;color:var(--branco);font-size:15px}
+.docs li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--verde);margin-top:8px}
 </style>
 </head>
 <body>
@@ -136,6 +168,7 @@ footer img{height:36px;width:auto}
     <a href="#inicio" aria-label="CB Contabilidade, início"><img src="img/logo-cb-branca.png" alt="CB Contabilidade, Passo Fundo/RS" width="120" height="103"></a>
     <nav>
       <a href="#servicos">Serviços</a>
+      <a href="#impostos">Simuladores</a>
       <a href="#obra">INSS de obra</a>
       <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
@@ -183,36 +216,42 @@ footer img{height:36px;width:auto}
         <p>Cada empresa tem um regime, um prazo e uma conta diferente. A CB acompanha mês a mês e avisa antes de vencer.</p>
       </div>
       <div class="grade">
-        <div class="servico">
+        <a class="servico" href="https://wa.me/5554999023981?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20falar%20sobre%20a%20contabilidade%20da%20minha%20empresa." target="_blank" rel="noopener">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
           <h3>Empresas</h3>
           <p>Simples Nacional, Lucro Presumido e Lucro Real: apuração dos impostos, obrigações acessórias e orientação na escolha do regime.</p>
-        </div>
-        <div class="servico">
+        <span class="mais">Falar sobre a minha empresa →</span>
+        </a>
+        <a class="servico" href="https://wa.me/5554999023981?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20Simples%20Nacional%20%2F%20MEI." target="_blank" rel="noopener">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01"/></svg></div>
           <h3>Simples Nacional e MEI</h3>
           <p>DAS mensal, Fator R, pró-labore e declarações. Para o MEI, guia em dia e declaração anual.</p>
-        </div>
-        <div class="servico">
+        <span class="mais">Tirar uma dúvida →</span>
+        </a>
+        <a class="servico" href="https://wa.me/5554999023981?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20falar%20sobre%20folha%20de%20pagamento." target="_blank" rel="noopener">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></div>
           <h3>Folha de pagamento</h3>
           <p>Admissões, folha, pró-labore, férias, 13º e rescisões, com eSocial, FGTS Digital e DCTFWeb em dia.</p>
-        </div>
-        <div class="servico">
+        <span class="mais">Falar sobre a folha →</span>
+        </a>
+        <a class="servico" href="https://wa.me/5554999023981?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20falar%20sobre%20Imposto%20de%20Renda." target="_blank" rel="noopener">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
           <h3>Imposto de Renda</h3>
           <p>Declaração anual da pessoa física, retificação e análise de malha fina.</p>
-        </div>
-        <div class="servico">
+        <span class="mais">Falar sobre o IR →</span>
+        </a>
+        <a class="servico" href="#calculadora">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
           <h3>INSS de obra</h3>
           <p>Matrícula da obra (CNO), cálculo do INSS pelo SERO e regularização para averbar o imóvel.</p>
-        </div>
-        <div class="servico">
+        <span class="mais">Simular o INSS da obra →</span>
+        </a>
+        <a class="servico" href="#contato">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></div>
           <h3>Orientação próxima</h3>
           <p>Dúvida sobre imposto, prazo ou mudança na lei? A resposta vem de quem conhece a sua empresa.</p>
-        </div>
+        <span class="mais">Ver contato →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -225,6 +264,7 @@ footer img{height:36px;width:auto}
         <p style="color:var(--prata);font-size:17px;margin-top:14px">Toda obra de construção civil precisa ser informada à Receita Federal. O INSS da obra é calculado pelos dados da construção, e acompanhar desde o começo ajuda a pagar só o que a lei exige e a evitar multa na hora de averbar.</p>
         <div class="acoes" style="margin-top:28px">
           <a class="btn btn-zap" href="https://wa.me/5554999023981?text=Ol%C3%A1!%20Quero%20falar%20sobre%20INSS%20de%20obra." target="_blank" rel="noopener">Falar sobre a minha obra</a>
+          <a class="btn btn-linha" href="#calculadora">Simular o INSS</a>
         </div>
       </div>
       <div>
@@ -237,6 +277,142 @@ footer img{height:36px;width:auto}
       </div>
     </div>
   </section>
+
+  <section id="calculadora">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="selo">Simulador</span>
+        <h2>Quanto de INSS a sua obra pode pagar?</h2>
+        <p>Uma estimativa rápida pela regra da Receita Federal (IN RFB nº 2.021/2021): o INSS calculado só pela área da obra e o INSS quando a mão de obra é comprovada com nota ou recibo.</p>
+      </div>
+      <div class="calc">
+        <form class="calc-form" onsubmit="return false">
+          <label>Área total da obra (m²)
+            <input id="c-area" type="number" inputmode="decimal" min="1" step="0.01" placeholder="Ex.: 150" value="150">
+          </label>
+          <label>Tipo de construção
+            <select id="c-tipo"><option value="alvenaria">Alvenaria</option><option value="madeira_mista">Madeira ou mista</option></select>
+          </label>
+          <label>Destinação
+            <select id="c-dest">
+              <option value="residencial_unifamiliar">Casa (residencial unifamiliar)</option>
+              <option value="residencial_multifamiliar">Prédio residencial (multifamiliar)</option>
+              <option value="comercial">Comercial (salas e lojas)</option>
+            </select>
+          </label>
+          <label>Mão de obra com nota ou recibo (R$) <span class="opc">opcional</span>
+            <input id="c-mo" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Deixe em branco para usar o mínimo exigido">
+          </label>
+        </form>
+        <div class="calc-res" aria-live="polite">
+          <div class="res-linha">
+            <span>INSS pela aferição normal (só pela área)</span>
+            <strong id="r-normal">—</strong>
+          </div>
+          <div class="res-linha destaque">
+            <span>INSS com a mão de obra comprovada</span>
+            <strong id="r-reducao">—</strong>
+          </div>
+          <div class="res-barras" aria-hidden="true">
+            <div class="barra b-normal"><i id="b-normal"></i></div>
+            <div class="barra b-reducao"><i id="b-reducao"></i></div>
+          </div>
+          <div class="res-dif">
+            <span>Diferença estimada</span>
+            <strong id="r-dif">—</strong>
+            <em id="r-pct"></em>
+          </div>
+          <p class="res-info" id="r-info"></p>
+          <a class="btn btn-zap" id="r-zap" href="#" target="_blank" rel="noopener">Quero que a CB analise a minha obra</a>
+          <p class="res-nota">Estimativa com o VAU de <span id="r-vau-mes"></span> do RS (R$ <span id="r-vau"></span>/m²). Não inclui multas, juros nem honorários. O valor oficial é apurado pela Receita Federal no SERO, conforme os documentos de cada obra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="impostos" class="obra">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="selo">Simulador</span>
+        <h2>Quanto a sua empresa vai pagar de imposto?</h2>
+        <p>Estimativa do Simples Nacional pela tabela da Lei Complementar nº 123/2006 e, quando couber, do MEI. Informe a atividade e o faturamento médio por mês.</p>
+      </div>
+      <div class="calc">
+        <form class="calc-form" onsubmit="return false">
+          <label>O que a empresa faz?
+            <select id="i-ativ">
+              <option value="I">Comércio (venda de mercadorias)</option>
+              <option value="II">Indústria (fabricação)</option>
+              <option value="III">Serviços em geral (beleza, manutenção, academia...)</option>
+              <option value="FR">Serviços profissionais (saúde, TI, engenharia...)</option>
+              <option value="IV">Construção, limpeza, vigilância, advocacia</option>
+            </select>
+          </label>
+          <label>Faturamento médio por mês (R$)
+            <input id="i-fat" type="number" inputmode="decimal" min="0" step="100" value="20000">
+          </label>
+          <label id="i-folha-l">Folha + pró-labore por mês (R$) <span class="opc">salários, pró-labore e encargos</span>
+            <input id="i-folha" type="number" inputmode="decimal" min="0" step="100" value="3000">
+          </label>
+        </form>
+        <div class="calc-res" aria-live="polite">
+          <div class="res-linha"><span id="i-anexo-t">Simples Nacional</span><strong id="i-aliq">—</strong></div>
+          <div class="res-dif">
+            <span>Imposto estimado por mês (DAS)</span>
+            <strong id="i-das">—</strong>
+            <em id="i-ano"></em>
+          </div>
+          <p class="res-info" id="i-info"></p>
+          <div class="mei-box" id="i-mei" hidden></div>
+          <a class="btn btn-zap" id="i-zap" href="#" target="_blank" rel="noopener">Quero que a CB faça a conta da minha empresa</a>
+          <p class="res-nota">Estimativa com o faturamento constante nos últimos 12 meses. Não inclui ICMS/ISS fora do Simples (acima de R$ 3,6 milhões por ano), a CPP da construção civil e de outras atividades do Anexo IV, nem obrigações da folha. O enquadramento exato depende do CNAE de cada atividade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="abrir-empresa">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="selo">Abrir empresa</span>
+        <h2>Vai abrir empresa? Descubra o caminho em 5 perguntas</h2>
+        <p>Responda e veja qual formato tende a servir para o seu negócio e quais documentos separar.</p>
+      </div>
+      <div class="calc">
+        <form class="calc-form" id="a-form" onsubmit="return false">
+          <label>1. O que a empresa vai fazer?
+            <select id="a-ativ">
+              <option value="comercio">Vender mercadorias (comércio)</option>
+              <option value="industria">Fabricar produtos (indústria)</option>
+              <option value="servico">Prestar serviços</option>
+              <option value="profissional">Profissão regulamentada (médico, dentista...)</option>
+            </select>
+          </label>
+          <label>2. Quanto espera faturar por mês? (R$)
+            <input id="a-fat" type="number" inputmode="decimal" min="0" step="100" value="5000">
+          </label>
+          <label>3. Vai ter sócio?
+            <select id="a-socio"><option value="nao">Não, só eu</option><option value="sim">Sim</option></select>
+          </label>
+          <label>4. Vai ter funcionário?
+            <select id="a-func"><option value="0">Não</option><option value="1">Sim, 1</option><option value="2">Sim, 2</option><option value="3">Sim, 3 ou mais</option></select>
+          </label>
+          <label>5. Onde vai funcionar?
+            <select id="a-local"><option value="casa">Em casa</option><option value="sala">Em sala ou loja</option><option value="online">Só online / no cliente</option></select>
+          </label>
+        </form>
+        <div class="calc-res" aria-live="polite">
+          <div class="res-dif"><span>Caminho provável</span><strong id="a-caminho">—</strong></div>
+          <p class="res-info" id="a-porque"></p>
+          <div class="docs"><span>Documentos para separar</span><ul id="a-docs"></ul></div>
+          <a class="btn btn-zap" id="a-zap" href="#" target="_blank" rel="noopener">Quero ajuda para abrir a minha empresa</a>
+          <p class="res-nota">Orientação inicial. A atividade exata (CNAE), as regras da Prefeitura de Passo Fundo e do Estado e o planejamento de impostos são vistos caso a caso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
 
   <section id="conteudo">
     <div class="wrap">
@@ -297,6 +473,153 @@ footer img{height:36px;width:auto}
 <a class="zap-flutuante" href="https://wa.me/5554999023981?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20CB." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="#06261a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>
 </a>
+
+
+<script>
+/* Simulador de INSS de obra (CB Contabilidade). Mesma conta do FiscalDesk (files1/lib/obraInssCalculo.js, regras "lei"),
+   simplificada para o público: sem multas/juros/honorários. Trocar o VAU todo mês aqui (tabela da Receita no SERO, RS). */
+const VAU = { mes: "dezembro/2026", valor: 0, porDestinacao: null };   // ⚠️ preencher com o VAU oficial do mês (com 0 o simulador fica escondido)
+if (!(VAU.valor > 0)) { document.getElementById("calculadora").hidden = true; document.querySelectorAll('a[href="#calculadora"]').forEach((a) => { a.setAttribute("href", "#obra"); if (a.classList.contains("btn")) a.hidden = true; }); }
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const EQUIV = { residencial_unifamiliar: [[1000, .89], [Infinity, .85]], residencial_multifamiliar: [[1000, .90], [Infinity, .86]], comercial: [[3000, .86], [Infinity, .83]] };
+  const fator = (a) => a <= 100 ? .20 : a <= 200 ? .40 : a <= 300 ? .55 : a <= 400 ? .70 : .90;
+  const equiv = (a, d) => (EQUIV[d] || EQUIV.residencial_unifamiliar).find((f) => a <= f[0])[1];
+  const maoDeObra = (t) => t === "madeira_mista" ? .15 : .20;
+  function calcular() {
+    const area = parseFloat($("c-area").value);
+    const tipo = $("c-tipo").value, dest = $("c-dest").value;
+    const vau = (VAU.porDestinacao && VAU.porDestinacao[dest]) || VAU.valor;
+    const moDigitada = parseFloat($("c-mo").value);
+    $("r-vau-mes").textContent = VAU.mes;
+    $("r-vau").textContent = vau.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    if (!(area > 0) || !(vau > 0)) { ["r-normal", "r-reducao", "r-dif"].forEach((i) => $(i).textContent = "—"); $("r-pct").textContent = ""; $("r-info").textContent = "Informe a área da obra."; return; }
+    const rmt = vau * area * equiv(area, dest) * fator(area) * maoDeObra(tipo);   // remuneração da mão de obra total
+    const normal = rmt * 0.368;                                                    // INSS pela aferição normal
+    const percMin = area > 350 ? .70 : .50;                                        // IN art. 33, I (fator de ajuste)
+    const minimo = rmt * percMin;
+    const mo = moDigitada >= 0 ? moDigitada : minimo;
+    const atende = mo >= minimo;
+    const comReducao = atende ? mo * 0.20 : mo * 0.20 + Math.max(0, rmt - mo) * 0.368;
+    const dif = Math.max(0, normal - comReducao);
+    $("r-normal").textContent = fmt(normal);
+    $("r-reducao").textContent = fmt(comReducao);
+    $("r-dif").textContent = fmt(dif);
+    $("r-pct").textContent = normal > 0 ? `${Math.round(dif / normal * 100)}% a menos` : "";
+    $("b-normal").style.width = "100%";
+    $("b-reducao").style.width = (normal > 0 ? Math.max(3, comReducao / normal * 100) : 0) + "%";
+    $("r-info").textContent = atende
+      ? `Para usar a redução, a mão de obra comprovada precisa somar pelo menos ${fmt(minimo)} (${percMin * 100}% da mão de obra que a Receita estima para esta obra).`
+      : `Com ${fmt(mo)} comprovados a obra não chega ao mínimo de ${fmt(minimo)} (${percMin * 100}%): sem o fator de ajuste, a diferença paga 36,8%.`;
+    const txt = `Olá! Simulei no site: obra de ${area.toLocaleString("pt-BR")} m², ${$("c-tipo").selectedOptions[0].text.toLowerCase()}, ${$("c-dest").selectedOptions[0].text.toLowerCase()}. Quero que a CB analise a minha obra.`;
+    $("r-zap").href = "https://wa.me/5554999023981?text=" + encodeURIComponent(txt);
+  }
+  ["c-area", "c-tipo", "c-dest", "c-mo"].forEach((i) => { $(i).addEventListener("input", calcular); $(i).addEventListener("change", calcular); });
+  calcular();
+})();
+</script>
+
+
+<script>
+/* Simulador de impostos (Simples Nacional + MEI) e "abrir empresa em 5 perguntas" — CB Contabilidade.
+   Tabelas: LC 123/2006, Anexos I a V (redação da LC 155/2016, vigência 01/01/2018), conferidas no Planalto em 03/12/2026.
+   Alíquota efetiva = (RBT12 × Aliq − PD) / RBT12 (art. 18, § 1º-A). Fator R ≥ 28% → Anexo III (art. 18, §§ 5º-J e 5º-M).
+   MEI 2026: limite R$ 81.000 (art. 18-A); 2027: R$ 110.000 e até 2 empregados (LC 238/2026).
+   DAS-MEI 2026: 5% do salário mínimo de R$ 1.621,00 (= R$ 81,05) + R$ 1 ICMS e/ou R$ 5 ISS. Revisar em janeiro. */
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const pct = (v) => (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+  const ANEXOS = {
+    I: [[180000, .04, 0], [360000, .073, 5940], [720000, .095, 13860], [1800000, .107, 22500], [3600000, .143, 87300], [4800000, .19, 378000]],
+    II: [[180000, .045, 0], [360000, .078, 5940], [720000, .10, 13860], [1800000, .112, 22500], [3600000, .147, 85500], [4800000, .30, 720000]],
+    III: [[180000, .06, 0], [360000, .112, 9360], [720000, .135, 17640], [1800000, .16, 35640], [3600000, .21, 125640], [4800000, .33, 648000]],
+    IV: [[180000, .045, 0], [360000, .09, 8100], [720000, .102, 12420], [1800000, .14, 39780], [3600000, .22, 183780], [4800000, .33, 828000]],
+    V: [[180000, .155, 0], [360000, .18, 4500], [720000, .195, 9900], [1800000, .205, 17100], [3600000, .23, 62100], [4800000, .305, 540000]],
+  };
+  const NOME = { I: "Anexo I (comércio)", II: "Anexo II (indústria)", III: "Anexo III (serviços)", IV: "Anexo IV", V: "Anexo V" };
+  const INSS_MEI = 81.05, LIMITE_MEI = 81000, LIMITE_MEI_2027 = 110000;
+  function efetiva(anexo, rbt12) {
+    const f = ANEXOS[anexo].find((x) => rbt12 <= x[0]);
+    if (!f) return null;
+    return rbt12 > 0 ? Math.max(0, (rbt12 * f[1] - f[2]) / rbt12) : f[1];
+  }
+  const zap = (t) => "https://wa.me/5554999023981?text=" + encodeURIComponent(t);
+
+  function impostos() {
+    const ativ = $("i-ativ").value, fat = parseFloat($("i-fat").value) || 0, folha = parseFloat($("i-folha").value) || 0;
+    $("i-folha-l").style.display = ativ === "FR" ? "" : "none";
+    const rbt12 = fat * 12;
+    let anexo = ativ === "FR" ? (fat > 0 && folha / fat >= .28 ? "III" : "V") : ativ;
+    const al = efetiva(anexo, rbt12);
+    $("i-mei").hidden = true;
+    if (fat <= 0) { $("i-aliq").textContent = "—"; $("i-das").textContent = "—"; $("i-ano").textContent = ""; $("i-info").textContent = "Informe o faturamento médio por mês."; return; }
+    if (al === null) {
+      $("i-anexo-t").textContent = "Simples Nacional"; $("i-aliq").textContent = "acima do limite";
+      $("i-das").textContent = "—"; $("i-ano").textContent = "";
+      $("i-info").textContent = "Com mais de R$ 4,8 milhões por ano a empresa não pode estar no Simples: o caminho é Lucro Presumido ou Real.";
+    } else {
+      $("i-anexo-t").textContent = "Simples Nacional · " + NOME[anexo];
+      $("i-aliq").textContent = pct(al);
+      $("i-das").textContent = fmt(fat * al);
+      $("i-ano").textContent = fmt(fat * al * 12) + " por ano";
+      let info = `Faturamento de ${fmt(rbt12)} em 12 meses: alíquota efetiva de ${pct(al)}.`;
+      if (ativ === "FR") {
+        const r = fat > 0 ? folha / fat : 0, alIII = efetiva("III", rbt12), alV = efetiva("V", rbt12);
+        info += r >= .28
+          ? ` Com folha + pró-labore de ${pct(r)} do faturamento (Fator R de 28% ou mais), a atividade vai para o Anexo III. No Anexo V seriam ${fmt(fat * alV)} por mês.`
+          : ` Com folha + pró-labore de ${pct(r)} do faturamento (abaixo de 28%), fica no Anexo V. Com pelo menos ${fmt(fat * .28)} por mês de folha + pró-labore, iria para o Anexo III: ${fmt(fat * alIII)} por mês de imposto.`;
+      }
+      if (ativ === "IV") info += " No Anexo IV a contribuição previdenciária patronal (CPP) é paga à parte, sobre a folha.";
+      $("i-info").textContent = info;
+    }
+    if (["I", "II", "III"].includes(ativ) && rbt12 <= LIMITE_MEI_2027) {
+      const das = INSS_MEI + (ativ === "III" ? 5 : 1);
+      $("i-mei").hidden = false;
+      $("i-mei").innerHTML = rbt12 <= LIMITE_MEI
+        ? `<strong>Pode caber no MEI:</strong> até R$ 81 mil por ano, o DAS do MEI em 2026 é fixo, de ${fmt(das)} por mês (sem sócio e com até 1 funcionário; a atividade precisa estar na lista do MEI).`
+        : `<strong>MEI a partir de 2027:</strong> o limite sobe para R$ 110 mil por ano e até 2 funcionários (Lei Complementar nº 238/2026). Esse faturamento pode caber no MEI a partir de janeiro.`;
+    }
+    $("i-zap").href = zap(`Olá! Simulei no site: ${$("i-ativ").selectedOptions[0].text}, faturamento de ${fmt(fat)} por mês. Quero que a CB faça a conta da minha empresa.`);
+  }
+
+  function abrir() {
+    const ativ = $("a-ativ").value, fat = parseFloat($("a-fat").value) || 0, socio = $("a-socio").value === "sim";
+    const func = parseInt($("a-func").value, 10), local = $("a-local").value, ano = fat * 12;
+    let caminho, porque;
+    const meiHoje = ativ !== "profissional" && !socio && func <= 1 && ano <= LIMITE_MEI;
+    const mei2027 = ativ !== "profissional" && !socio && func <= 2 && ano <= LIMITE_MEI_2027;
+    if (meiHoje) {
+      caminho = "MEI";
+      porque = `Faturamento de até R$ 81 mil por ano, sem sócio e com até 1 funcionário: o MEI paga um valor fixo por mês (R$ ${ativ === "servico" ? "86,05" : "82,05"} em 2026). Confira se a atividade está na lista do MEI.`;
+    } else if (mei2027) {
+      caminho = "MEI a partir de 2027";
+      porque = "Em 2027 o MEI passa a aceitar até R$ 110 mil por ano e 2 funcionários (LC 238/2026). Até lá, o caminho é uma empresa no Simples Nacional.";
+    } else if (ano > 4800000) {
+      caminho = "Lucro Presumido ou Real";
+      porque = "Acima de R$ 4,8 milhões por ano a empresa fica fora do Simples Nacional.";
+    } else {
+      const porte = ano <= 360000 ? "Microempresa (ME)" : "Empresa de Pequeno Porte (EPP)";
+      caminho = `${porte} no Simples Nacional`;
+      porque = `${socio ? "Com sócio, o formato comum é a sociedade limitada (LTDA)." : "Sem sócio, o formato comum é a sociedade limitada unipessoal (SLU)."} ${ativ === "profissional" ? "Profissão regulamentada não pode ser MEI; no Simples, o pró-labore define se a atividade paga pelo Anexo III ou V (Fator R), e às vezes o Lucro Presumido sai melhor: vale comparar." : "No Simples, a alíquota começa em 4% a 6% e cresce com o faturamento."}`;
+    }
+    $("a-caminho").textContent = caminho;
+    $("a-porque").textContent = porque;
+    const docs = ["RG e CPF (ou CNH) " + (socio ? "de cada sócio" : "do titular"), "Comprovante de endereço residencial", "E-mail e celular para os cadastros"];
+    if (caminho.startsWith("MEI")) docs.push("Conta gov.br nível prata ou ouro");
+    if (local !== "online") docs.push("Inscrição imobiliária (carnê do IPTU) do local, para a consulta de viabilidade e o alvará");
+    if (local === "sala") docs.push("Contrato de locação ou matrícula do imóvel");
+    if (socio) docs.push("Participação de cada sócio no capital social");
+    if (ativ === "profissional") docs.push("Registro no conselho profissional (CRM, CRO, CREA, OAB...)");
+    $("a-docs").innerHTML = docs.map((d) => `<li>${d}</li>`).join("");
+    $("a-zap").href = zap(`Olá! Fiz o teste no site para abrir empresa: ${$("a-ativ").selectedOptions[0].text}, cerca de ${fmt(fat)} por mês, ${socio ? "com sócio" : "sem sócio"}, ${$("a-func").selectedOptions[0].text.toLowerCase()} funcionário, ${$("a-local").selectedOptions[0].text.toLowerCase()}. Resultado: ${caminho}. Quero ajuda para abrir.`);
+  }
+  ["i-ativ", "i-fat", "i-folha"].forEach((i) => { $(i).addEventListener("input", impostos); $(i).addEventListener("change", impostos); });
+  ["a-ativ", "a-fat", "a-socio", "a-func", "a-local"].forEach((i) => { $(i).addEventListener("input", abrir); $(i).addEventListener("change", abrir); });
+  impostos(); abrir();
+})();
+</script>
 
 </body>
 </html>
