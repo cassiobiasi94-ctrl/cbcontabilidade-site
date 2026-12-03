@@ -478,7 +478,7 @@ footer img{height:36px;width:auto}
 <script>
 /* Simulador de INSS de obra (CB Contabilidade). Mesma conta do FiscalDesk (files1/lib/obraInssCalculo.js, regras "lei"),
    simplificada para o público: sem multas/juros/honorários. Trocar o VAU todo mês aqui (tabela da Receita no SERO, RS). */
-const VAU = { mes: "dezembro/2026", valor: 0, porDestinacao: null };   // ⚠️ preencher com o VAU oficial do mês (com 0 o simulador fica escondido)
+const VAU = { mes: "dezembro/2026", valor: 3502.92, porDestinacao: { residencial_unifamiliar: 3502.92, residencial_multifamiliar: 3101.13, comercial: 3677.52 } };   // SERO/e-CAC, tabela VAU RS 12/2026, consultada em 03/12/2026   // ⚠️ preencher com o VAU oficial do mês (com 0 o simulador fica escondido)
 if (!(VAU.valor > 0)) { document.getElementById("calculadora").hidden = true; document.querySelectorAll('a[href="#calculadora"]').forEach((a) => { a.setAttribute("href", "#obra"); if (a.classList.contains("btn")) a.hidden = true; }); }
 (function () {
   const $ = (id) => document.getElementById(id);
